@@ -791,3 +791,5 @@ launchd の初回稼働（次の日曜）を待たず `run_weather_ornith.sh` / 
 | Claude Code / Pi 経由でツール呼び出しをさせる（Auto mode） | `qwen3.6` 系（MoE軽量） | `-np 1` 直列処理下で Dense 低速モデルは安全性判定タイムアウトが頻発（既出） |
 | 各プロジェクト固有の tool-calling ループを直接回す（Auto mode なし） | `qwen3.6` / `ornith-1.5` / `nemotron-3.5-lightning` いずれも実用 | weather_digest / ai_news で記事生成〜push まで完走を確認（本節） |
 | 大きなコンテキストを渡して1回で生成させる（ツール呼び出しなし） | Dense 含め選択肢が広い（`gemma4` `muse-glimmer` `qwen3.8` 等） | stock_analysis の検証（前節） |
+
+> 2026-11-27: ディスク容量確保のため、Ollama の RakutenAI-2.0-8x7B（Q8_0・Q4_K_M）・qwen3.5:35b-mlx を削除した（`ollama pull` で再取得可）。
