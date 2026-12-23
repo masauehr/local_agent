@@ -20,7 +20,8 @@
 | [LLM.md](LLM.md) | ローカルLLM調査まとめ（Mac / Apple Silicon / 64GB向け） |
 | [SLM.md](SLM.md) | 小サイズモデル実験記録（MacBook Air 8GB / Bonsai-8B等） |
 | [local-llm-agent.md](local-llm-agent.md) | 詳細マニュアル・操作手順・トラブルシューティング |
-| [公開ページ: ローカルLLM実測比較](https://masauehr.github.io/local_agent/) | 5機種のコード生成 × Claude Code経由ツール呼び出しを実測比較（2026-08-26）。再現用リポジトリは [code_gen_bench/](https://github.com/masauehr/local_agent/tree/main/code_gen_bench) |
+| [公開ページ: ローカルLLM実測比較](https://masauehr.github.io/local_agent/) | 5機種のコード生成 × Claude Code経由ツール呼び出しを実測比較（2026-08-26）。**2026-12-23に第05章を追記**（muse-glimmer-1.5の追加検証）。再現用リポジトリは [code_gen_bench/](https://github.com/masauehr/local_agent/tree/main/code_gen_bench) |
+| [code_gen_bench/muse_bench_2026-12/](code_gen_bench/muse_bench_2026-12/README.md) | muse-glimmer-1.5 追加検証（2026-12-23）: コード生成・エージェント（易/難）・ニュース作成・天気図VLMを、思考なし/あり2レーンで比較。再現スクリプトと生の結果つき。Ollama v0.40.25以上が必須 |
 | [tmp_ornith-1.5_memo.md](tmp_ornith-1.5_memo.md) | 調査メモ: Ornith-1.5（自己足場構築型コーディングLLM）の系譜・エージェント連携方法（一時メモ、2026-08-26） |
 | [apple_fm_cli_memo.md](apple_fm_cli_memo.md) | 調査メモ: macOS 27 `fm` CLI（Apple on-device Foundation Model）の仕様・知識精度・Ollama/Claude Code連携可否（2026-09-22） |
 

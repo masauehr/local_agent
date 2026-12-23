@@ -1,0 +1,12 @@
+{
+ "model": "nemotron-3.5-lightning:30b-mlx",
+ "sec": 31.4,
+ "chars": 1792,
+ "topics": 5,
+ "urls": 5,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 1205,
+ "tok_per_s": 79.5
+}

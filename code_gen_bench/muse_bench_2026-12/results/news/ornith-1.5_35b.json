@@ -1,0 +1,12 @@
+{
+ "model": "ornith-1.5:35b",
+ "sec": 45.9,
+ "chars": 4564,
+ "topics": 9,
+ "urls": 18,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 2447,
+ "tok_per_s": 84.1
+}

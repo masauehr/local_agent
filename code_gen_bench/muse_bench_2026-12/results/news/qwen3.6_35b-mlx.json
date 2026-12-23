@@ -1,0 +1,12 @@
+{
+ "model": "qwen3.6:35b-mlx",
+ "sec": 41.4,
+ "chars": 3732,
+ "topics": 8,
+ "urls": 16,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 1838,
+ "tok_per_s": 73.4
+}

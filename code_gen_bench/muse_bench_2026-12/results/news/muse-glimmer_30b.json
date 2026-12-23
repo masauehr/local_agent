@@ -1,0 +1,12 @@
+{
+ "model": "muse-glimmer:30b",
+ "sec": 126.4,
+ "chars": 2014,
+ "topics": 6,
+ "urls": 12,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 1640,
+ "tok_per_s": 15.1
+}

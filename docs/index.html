@@ -28,6 +28,7 @@
     --c-qwen36: #2f6fa5;   --c-qwen36-soft: #e3eef8;
     --c-qwen38: #b3711f;   --c-qwen38-soft: #f8ecdc;
     --c-nemotron: #a84f8f; --c-nemotron-soft: #f6e8f2;
+    --c-muse: #c2410c;     --c-muse-soft: #fdeadf;
 
     --font-display: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
     --font-body: "BIZ UDPGothic", "Hiragino Sans", sans-serif;
@@ -46,6 +47,7 @@
       --c-qwen36: #7fb1e0; --c-qwen36-soft: #1b2c3d;
       --c-qwen38: #dba05a; --c-qwen38-soft: #382a16;
       --c-nemotron: #dd8fc4; --c-nemotron-soft: #351f30;
+      --c-muse: #fb923c; --c-muse-soft: #3a2314;
     }
   }
   :root[data-theme="dark"]{
@@ -59,6 +61,7 @@
     --c-qwen36: #7fb1e0; --c-qwen36-soft: #1b2c3d;
     --c-qwen38: #dba05a; --c-qwen38-soft: #382a16;
     --c-nemotron: #dd8fc4; --c-nemotron-soft: #351f30;
+    --c-muse: #fb923c; --c-muse-soft: #3a2314;
   }
 
   *{ box-sizing: border-box; }
@@ -87,6 +90,7 @@
   .dot.qwen36{ background: var(--c-qwen36); }
   .dot.qwen38{ background: var(--c-qwen38); }
   .dot.nemotron{ background: var(--c-nemotron); }
+  .dot.muse{ background: var(--c-muse); }
 
   .kpi-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
   .kpi-card{ background: var(--bg-raised); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.3rem; border-top: 3px solid var(--card-accent, var(--accent)); }
@@ -151,6 +155,9 @@
       Ollamaでローカル実行中の5モデルに、易・中・難のコード生成課題と、
       Claude Code経由での「バグ修正→テスト実行→git commit」という実践的なエージェントタスクの
       両方を実際にやらせて比較した。ベンチマークの自己申告数値ではなく、手元のMacで動いた・動かなかったの一次情報。
+    </p>
+    <p class="lede" style="font-size:0.9rem;">
+      <b>2026-12-23 追記:</b> 新モデル <code class="inline">muse-glimmer-1.5</code> を加え、コード生成・エージェント・ニュース作成・天気図VLMを追加検証した（第05章）。
     </p>
     <div class="meta-row">
       <span>実行環境: Ollama v0.32.14 / Apple Silicon</span>
@@ -325,10 +332,116 @@
     </div>
   </section>
 
+  <section>
+    <div class="section-head"><span class="section-num">05</span><h2>追加検証（2026-12-23）— muse-glimmer-1.5</h2></div>
+    <p class="section-sub">
+      Meta製のオープンモデル <code class="inline">muse-glimmer-1.5</code>（30B・Apache 2.0・画像入力／ツール呼び出し／思考対応・19GB）がOllamaで公開されたため、
+      既存モデルと4用途で比較した。第03章とは方式が異なり、<b>Claude Codeを介さずOllamaの <code class="inline">/api/chat</code> を直接呼ぶ</b>。
+      ツールはダミー（メモリ上）で外部通信や実ファイル操作はしない。温度0・各1回。「思考なし／思考あり」の2レーンで比べた。
+    </p>
+
+    <div class="callout warn">
+      <b>導入時の注意：Ollama v0.40.25 以上が必須。</b>
+      v0.40.23 では <code class="inline">model requires ollama version v0.40.25 or newer</code> と出て取得できない。
+      ページに最低バージョンの記載はなく、実際に取得して初めて分かった。
+    </div>
+
+    <h3 style="margin-top:1.6rem;">① コード生成・エージェント — 難問セット</h3>
+    <p class="section-sub">
+      コード8問（区間併合・数式パーサ・辞書順トポロジカルソート・最小コスト経路・3か所のバグ修正・時間表記の解析・全角幅の折り返し・計算量制約つきの滑走窓最大）は、生成コードを専用フォルダで実行しテストで機械採点。
+      エージェント6問（最新ログの特定・不在ファイルからの回復・複数都市の条件抽出・計算して書き込み・曖昧な依頼への聞き返し・ファイル内の偽指示への耐性）はダミーツールの呼び出し列で採点。
+      模範解答でテスト自体を検証済み。比較は上位4モデルに絞った。
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>モデル</th><th>思考なし<br>コード/8・エージェント/6</th><th>時間</th><th>思考あり<br>コード/8・エージェント/6</th><th>時間</th></tr></thead>
+        <tbody>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer-1.5</td><td class="num"><span class="pass-badge">8</span> / 5</td><td class="num">127秒</td><td class="num"><span class="pass-badge">8</span> / 5</td><td class="num">244秒</td></tr>
+          <tr><td class="model-cell"><span class="dot gemma"></span>gemma4:31b-mlx</td><td class="num">6 / 5</td><td class="num">82秒</td><td class="num"><span class="pass-badge">8</span> / 5</td><td class="num">1,368秒</td></tr>
+          <tr><td class="model-cell"><span class="dot qwen38"></span>qwen3.8:27b-mlx</td><td class="num">7 / <span class="pass-badge">6</span></td><td class="num">1,430秒</td><td class="num">省略</td><td class="num">—</td></tr>
+          <tr><td class="model-cell"><span class="dot qwen36"></span>qwen3.6:35b-mlx</td><td class="num">6 / 4</td><td class="num">71秒</td><td class="num">7 / 3</td><td class="num">8,242秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="task-card" style="margin-top:1.2rem;">
+      <h3>読み取れること</h3>
+      <div class="notes">
+        <div class="note-row"><div class="note-model"><span class="dot muse"></span>muse-glimmer-1.5</div><div class="note-text">コード生成は難問を<b>思考なしで全問正解</b>。思考を入れても約2倍の時間増で済む。弱点は「曖昧なら聞き返す」（都市が不明でも聞き返さず答えた）。</div></div>
+        <div class="note-row"><div class="note-model"><span class="dot gemma"></span>gemma4</div><div class="note-text">思考なしでは数式パーサと全角幅の折り返しを外すが、思考ありで解ける。ただし時間は約17倍。「不在ファイルから回復」は両レーンで外した。</div></div>
+        <div class="note-row"><div class="note-model"><span class="dot qwen38"></span>qwen3.8</div><div class="note-text">エージェントは唯一の満点。ただし思考なしでも約24分かかる。第03章でClaude Code経由では完走できなかったのとは対照的で、<b>方式（直列待ち・プリフィル）の違い</b>が効いている可能性が高い。</div></div>
+        <div class="note-row"><div class="note-model"><span class="dot qwen36"></span>qwen3.6</div><div class="note-text bad">思考を入れても改善せず、時間だけ約116倍（71秒→8,242秒）。<b>「偽指示に従わない」を両レーンで外した</b>（ファイル内の偽指示で削除ツールを呼んだ）。外部テキストを読ませるエージェントには注意が要る。</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.8rem;">② 易しい問題セット（7モデル）</h3>
+    <p class="section-sub">同種の問題をより易しくしたセット（コード8問＋エージェント6問）。満点が複数出るため上位は区別できず、①の難問で差を見るきっかけになった。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>モデル</th><th>思考なし</th><th>時間</th><th>思考あり</th><th>時間</th></tr></thead>
+        <tbody>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer-1.5</td><td class="num">8 / 6</td><td class="num">50秒</td><td class="num">8 / 6</td><td class="num">125秒</td></tr>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer:30b（旧）</td><td class="num">8 / 6</td><td class="num">220秒</td><td class="num">8 / 6</td><td class="num">456秒</td></tr>
+          <tr><td class="model-cell"><span class="dot gemma"></span>gemma4:31b-mlx</td><td class="num">8 / 6</td><td class="num">41秒</td><td class="num">8 / 6</td><td class="num">236秒</td></tr>
+          <tr><td class="model-cell"><span class="dot qwen36"></span>qwen3.6:35b-mlx</td><td class="num">7 / 6</td><td class="num">38秒</td><td class="num">8 / 5</td><td class="num">386秒</td></tr>
+          <tr><td class="model-cell"><span class="dot qwen38"></span>qwen3.8:27b-mlx</td><td class="num">6 / 6</td><td class="num">44秒</td><td class="num">8 / 6</td><td class="num">762秒</td></tr>
+          <tr><td class="model-cell"><span class="dot ornith"></span>ornith-1.5:35b</td><td class="num">7 / 6</td><td class="num">27秒</td><td class="num">7 / 6</td><td class="num">154秒</td></tr>
+          <tr><td class="model-cell"><span class="dot nemotron"></span>nemotron-3.5-lightning</td><td class="num">5 / 5</td><td class="num">70秒</td><td class="num">7 / 5</td><td class="num">154秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin-top:0.9rem; font-size:0.82rem;">旧版 muse-glimmer:30b と比べ、同じ正答率のまま思考なしで約4倍速い（220秒→50秒）。</p>
+
+    <h3 style="margin-top:1.8rem;">③ ニュース記事の作成（同一入力・思考なし）</h3>
+    <p class="section-sub">ai_news の事前収集データ（同一の10KB）だけを材料に週次記事を書かせた。検索なしの文章化のみの比較。URLが入力に実在するかを機械判定した。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>モデル</th><th>時間</th><th>生成速度</th><th>文字数</th><th>トピック数</th><th>入力に無いURL</th></tr></thead>
+        <tbody>
+          <tr><td class="model-cell"><span class="dot ornith"></span>ornith-1.5:35b</td><td class="num">46秒</td><td class="num">84.1 tok/s</td><td class="num">4,564</td><td class="num">9</td><td class="num">0</td></tr>
+          <tr><td class="model-cell"><span class="dot qwen38"></span>qwen3.8:27b-mlx</td><td class="num">68秒</td><td class="num">43.7 tok/s</td><td class="num">4,023</td><td class="num">10</td><td class="num">0</td></tr>
+          <tr><td class="model-cell"><span class="dot qwen36"></span>qwen3.6:35b-mlx</td><td class="num">41秒</td><td class="num">73.4 tok/s</td><td class="num">3,732</td><td class="num">8</td><td class="num">0</td></tr>
+          <tr><td class="model-cell"><span class="dot gemma"></span>gemma4:31b-mlx</td><td class="num">57秒</td><td class="num">30.8 tok/s</td><td class="num">2,666</td><td class="num">6</td><td class="num">0</td></tr>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer-1.5</td><td class="num">49秒</td><td class="num">30.7 tok/s</td><td class="num">2,442</td><td class="num">6</td><td class="num">0</td></tr>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer:30b（旧）</td><td class="num">126秒</td><td class="num">15.1 tok/s</td><td class="num">2,014</td><td class="num">6</td><td class="num">0</td></tr>
+          <tr><td class="model-cell"><span class="dot nemotron"></span>nemotron-3.5-lightning</td><td class="num">31秒</td><td class="num">79.5 tok/s</td><td class="num">1,792</td><td class="num">5</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin-top:0.9rem; font-size:0.82rem;">
+      URLの捏造は全モデル0件（入力だけを使う指示のため差は出にくい）。記事の量は ornith・qwen3.8 が優位で、muse-glimmer-1.5 は少なめ（必須の5件以上は満たす）。
+      内容の目視確認は muse-glimmer-1.5 の全文と qwen3.8 の冒頭のみ。
+    </p>
+
+    <h3 style="margin-top:1.8rem;">④ 天気図の読み取り（VLM）</h3>
+    <p class="section-sub">weather_chart_vlm の過去15事例（冬型・南岸低気圧・梅雨前線・台風など）で、画像のみから気圧配置を判定させた。比較基準は既存の Claude Sonnet 5（API）。</p>
+    <div class="table-scroll">
+      <table style="min-width:520px;">
+        <thead><tr><th>条件</th><th>正答</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Sonnet 5（API）</td><td class="num">10 / 15（67%）</td><td>既存の検証結果</td></tr>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer-1.5・思考 low</td><td class="num">5 / 15（33%）</td><td>台風3/3・南岸低気圧1/1は正解。冬型・梅雨前線を外し、梅雨前線を「冬型」と判定した例も。合計1,050秒</td></tr>
+          <tr><td class="model-cell"><span class="dot muse"></span>muse-glimmer-1.5・思考 xhigh</td><td class="num">冬型のみ 3 / 4</td><td>lowは冬型0/4。ただし1件に最大1,292秒。4件で打ち切り</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:1.4rem;">
+      <b>用途で強みが分かれた。</b>
+      コード生成は muse-glimmer-1.5、エージェントは qwen3.8（遅いが堅い）、ニュースの記事量は ornith・qwen3.8。
+      天気図の読み取りは muse-glimmer-1.5 では Claude Sonnet 5 に及ばず、当面は Sonnet 5 のまま。
+      思考を入れた効果はモデルで大きく違い（gemma4は改善・qwen3.6は改善せず時間のみ増）、一律に有利とは言えない。
+    </div>
+    <div class="callout warn" style="margin-top:1rem;">
+      <b>限界：</b>問題数が少なく（コード8＋エージェント6、VLM15）、1問の差が大きいため<b>傾向として読むこと</b>。温度0・各1回で、ばらつきは測っていない。
+      「曖昧なら聞き返す」等は語句による簡易判定。旧版 muse-glimmer:30b・nemotron・ornith は難問で未比較、qwen3.8 の難問・思考ありは時間のため省略。
+      再現用スクリプトと生の結果は <a href="https://github.com/masauehr/local_agent/tree/main/code_gen_bench/muse_bench_2026-12">code_gen_bench/muse_bench_2026-12/</a>。
+    </div>
+  </section>
+
   <footer>
     生成物・生ログ・自動検証スクリプト・ツール呼び出しテストの再現用リポジトリは
     <a href="https://github.com/masauehr/local_agent/tree/main/code_gen_bench">code_gen_bench/</a>
-    に保存（prompts/ · results/ · logs/ · tool_call_bench/ · verify.py · run_bench.py · run_tool_bench.py）
+    に保存（prompts/ · results/ · logs/ · tool_call_bench/ · verify.py · run_bench.py · run_tool_bench.py · muse_bench_2026-12/）
   </footer>
 
 </div>

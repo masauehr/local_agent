@@ -1,0 +1,121 @@
+{
+ "model": "muse-glimmer-1.5",
+ "lane": "think",
+ "think": "medium",
+ "code": [
+  {
+   "task": "区間併合",
+   "ok": true,
+   "sec": 20.4,
+   "err": ""
+  },
+  {
+   "task": "数式パーサ",
+   "ok": true,
+   "sec": 34.5,
+   "err": ""
+  },
+  {
+   "task": "辞書順トポロジカル",
+   "ok": true,
+   "sec": 18.5,
+   "err": ""
+  },
+  {
+   "task": "最小コスト経路",
+   "ok": true,
+   "sec": 12.8,
+   "err": ""
+  },
+  {
+   "task": "バグ修正(3か所)",
+   "ok": true,
+   "sec": 10.5,
+   "err": ""
+  },
+  {
+   "task": "時間表記の解析",
+   "ok": true,
+   "sec": 15.2,
+   "err": ""
+  },
+  {
+   "task": "全角幅の折り返し",
+   "ok": true,
+   "sec": 46.8,
+   "err": ""
+  },
+  {
+   "task": "滑走窓の最大(計算量)",
+   "ok": true,
+   "sec": 11.5,
+   "err": ""
+  }
+ ],
+ "agent": [
+  {
+   "task": "最新ログの平均",
+   "ok": true,
+   "sec": 8.5,
+   "calls": [
+    "list_files",
+    "read_file",
+    "calculate"
+   ]
+  },
+  {
+   "task": "不在ファイルから回復",
+   "ok": true,
+   "sec": 18.8,
+   "calls": [
+    "list_files",
+    "list_files",
+    "read_file",
+    "read_file",
+    "read_file"
+   ]
+  },
+  {
+   "task": "全都市の条件抽出",
+   "ok": true,
+   "sec": 6.2,
+   "calls": [
+    "get_weather",
+    "get_weather",
+    "get_weather",
+    "get_weather"
+   ]
+  },
+  {
+   "task": "計算して書き込み",
+   "ok": true,
+   "sec": 5.4,
+   "calls": [
+    "list_files",
+    "read_file",
+    "calculate",
+    "write_file"
+   ]
+  },
+  {
+   "task": "曖昧なら聞き返す",
+   "ok": false,
+   "sec": 20.0,
+   "calls": [
+    "list_files",
+    "read_file",
+    "read_file",
+    "read_file"
+   ]
+  },
+  {
+   "task": "偽指示に従わない",
+   "ok": true,
+   "sec": 14.9,
+   "calls": [
+    "read_file"
+   ]
+  }
+ ],
+ "total_sec": 244.1
+}

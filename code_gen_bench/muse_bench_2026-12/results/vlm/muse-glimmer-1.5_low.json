@@ -1,0 +1,127 @@
+{
+ "model": "muse-glimmer-1.5",
+ "n": 15,
+ "ok": 5,
+ "results": [
+  {
+   "date": "2025-12-04",
+   "truth": "冬型",
+   "pred": "太平洋高気圧",
+   "confidence": 0.55,
+   "correct": false,
+   "sec": 32.4
+  },
+  {
+   "date": "2025-12-31",
+   "truth": "冬型",
+   "pred": "南岸低気圧",
+   "confidence": 0.72,
+   "correct": false,
+   "sec": 19.7
+  },
+  {
+   "date": "2026-01-08",
+   "truth": "冬型",
+   "pred": "南岸低気圧",
+   "confidence": 0.72,
+   "correct": false,
+   "sec": 63.8
+  },
+  {
+   "date": "2026-01-20",
+   "truth": "冬型",
+   "pred": "日本海低気圧",
+   "confidence": 0.65,
+   "correct": false,
+   "sec": 16.7
+  },
+  {
+   "date": "2025-12-14",
+   "truth": "南岸低気圧",
+   "pred": "南岸低気圧",
+   "confidence": 0.72,
+   "correct": true,
+   "sec": 14.2
+  },
+  {
+   "date": "2025-06-22",
+   "truth": "梅雨前線",
+   "pred": "冬型",
+   "confidence": 0.72,
+   "correct": false,
+   "sec": 14.1
+  },
+  {
+   "date": "2025-06-24",
+   "truth": "梅雨前線",
+   "pred": "秋雨前線",
+   "confidence": 0.72,
+   "correct": false,
+   "sec": 17.3
+  },
+  {
+   "date": "2025-06-17",
+   "truth": "太平洋高気圧",
+   "pred": "その他",
+   "confidence": 0.55,
+   "correct": false,
+   "sec": 19.8
+  },
+  {
+   "date": "2025-07-24",
+   "truth": "台風",
+   "pred": "台風",
+   "confidence": 0.85,
+   "correct": true,
+   "sec": 14.3
+  },
+  {
+   "date": "2025-09-05",
+   "truth": "台風",
+   "pred": "台風",
+   "confidence": 0.85,
+   "correct": true,
+   "sec": 14.8
+  },
+  {
+   "date": "2025-10-13",
+   "truth": "台風",
+   "pred": "台風",
+   "confidence": 0.95,
+   "correct": true,
+   "sec": 606.1
+  },
+  {
+   "date": "2025-12-10",
+   "truth": "移動性高気圧",
+   "pred": "移動性高気圧",
+   "confidence": 0.72,
+   "correct": true,
+   "sec": 172.2
+  },
+  {
+   "date": "2025-12-29",
+   "truth": "移動性高気圧",
+   "pred": "日本海低気圧",
+   "confidence": 0.65,
+   "correct": false,
+   "sec": 15.2
+  },
+  {
+   "date": "2025-06-14",
+   "truth": "日本海低気圧",
+   "pred": "南岸低気圧",
+   "confidence": 0.6,
+   "correct": false,
+   "sec": 18.3
+  },
+  {
+   "date": "2026-01-15",
+   "truth": "日本海低気圧",
+   "pred": "南岸低気圧",
+   "confidence": 0.72,
+   "correct": false,
+   "sec": 10.6
+  }
+ ]
+}

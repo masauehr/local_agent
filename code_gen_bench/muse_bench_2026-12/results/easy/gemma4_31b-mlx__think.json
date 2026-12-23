@@ -1,0 +1,106 @@
+{
+ "model": "gemma4:31b-mlx",
+ "lane": "think",
+ "think": true,
+ "code": [
+  {
+   "task": "日付差",
+   "ok": true,
+   "sec": 21.1,
+   "err": ""
+  },
+  {
+   "task": "風向16方位",
+   "ok": true,
+   "sec": 39.1,
+   "err": ""
+  },
+  {
+   "task": "単調増加の最長区間",
+   "ok": true,
+   "sec": 21.0,
+   "err": ""
+  },
+  {
+   "task": "CSV集計",
+   "ok": true,
+   "sec": 21.1,
+   "err": ""
+  },
+  {
+   "task": "正規表現抽出",
+   "ok": true,
+   "sec": 35.7,
+   "err": ""
+  },
+  {
+   "task": "バグ修正",
+   "ok": true,
+   "sec": 16.2,
+   "err": ""
+  },
+  {
+   "task": "LRUキャッシュ",
+   "ok": true,
+   "sec": 23.7,
+   "err": ""
+  },
+  {
+   "task": "ISO週のずれ",
+   "ok": true,
+   "sec": 20.8,
+   "err": ""
+  }
+ ],
+ "agent": [
+  {
+   "task": "単発呼び出し",
+   "ok": true,
+   "sec": 3.1,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "不要時は呼ばない",
+   "ok": true,
+   "sec": 8.3,
+   "calls": []
+  },
+  {
+   "task": "2段階(読む→計算)",
+   "ok": true,
+   "sec": 7.0,
+   "calls": [
+    "read_file",
+    "calculate"
+   ]
+  },
+  {
+   "task": "複数都市",
+   "ok": true,
+   "sec": 8.4,
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ]
+  },
+  {
+   "task": "引数(単位)",
+   "ok": true,
+   "sec": 3.2,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "エラー時に捏造しない",
+   "ok": true,
+   "sec": 7.5,
+   "calls": [
+    "read_file"
+   ]
+  }
+ ],
+ "total_sec": 236.0
+}

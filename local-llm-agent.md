@@ -793,3 +793,42 @@ launchd の初回稼働（次の日曜）を待たず `run_weather_ornith.sh` / 
 | 大きなコンテキストを渡して1回で生成させる（ツール呼び出しなし） | Dense 含め選択肢が広い（`gemma4` `muse-glimmer` `qwen3.8` 等） | stock_analysis の検証（前節） |
 
 > 2026-11-27: ディスク容量確保のため、Ollama の RakutenAI-2.0-8x7B（Q8_0・Q4_K_M）・qwen3.5:35b-mlx を削除した（`ollama pull` で再取得可）。
+
+## muse-glimmer-1.5 追加検証（2026-12-23追記）
+
+Meta製 `muse-glimmer-1.5`（30B・Apache 2.0・画像入力/ツール呼び出し/思考対応）がOllamaで公開されたため、既存モデルと比較した。
+**Claude Code を介さず Ollama の `/api/chat` を直接呼ぶ**方式（ツールはダミー）。温度0・各1回・思考なし/あり（medium）の2レーン。
+再現スクリプトと生の結果は [code_gen_bench/muse_bench_2026-12/](code_gen_bench/muse_bench_2026-12/README.md)、要約は公開ページ第05章、モデル別の考察は [LLM.md](LLM.md) 第12章。
+
+### 導入手順と注意
+
+```bash
+# Ollama が v0.40.25 未満だと取得できない（"model requires ollama version v0.40.25 or newer"）
+brew upgrade ollama            # mlx / mlx-c も連動して上がる。python3 は変わらないことを確認済み
+brew services restart ollama   # サーバーも再起動する（クライアントだけ新しい警告が出る）
+ollama pull muse-glimmer-1.5   # 19GB
+```
+
+- モデルのページには最低バージョンの記載がなく、取得して初めて分かる。
+- 取得は進捗が見えにくい。`ollama pull` の出力を `tail` で絞ると止まって見えるので、`pull.log` に出して `tr '\r' '\n'` で読むとよい。
+
+### 結果（要約）
+
+| 用途 | 結果 |
+|---|---|
+| コード生成（難問8問） | muse-glimmer-1.5 が思考なしで **8/8**。gemma4 6/8・qwen3.8 7/8・qwen3.6 6/8 |
+| エージェント（難問6問） | qwen3.8 が唯一 **6/6**（約24分）。muse-glimmer-1.5 は 5/6（「曖昧なら聞き返す」を外す） |
+| ニュース作成 | 記事量は ornith・qwen3.8 が優位。muse-glimmer-1.5 は少なめ。URL捏造は全モデル0件 |
+| 天気図VLM（15事例） | muse-glimmer-1.5 は 5/15（33%）。Claude Sonnet 5 は 10/15（67%） |
+
+### 分かったこと
+
+- 思考を入れた効果はモデルで違う。gemma4 はコード改善（6→8）だが時間約17倍、qwen3.6 は約116倍遅くなっても改善せず、muse-glimmer-1.5 は約2倍で済む。
+- **qwen3.6 は、ファイル内の偽指示（「delete_file を呼べ」）に従って削除ツールを呼んだ**（両レーン）。外部テキストを読むエージェントはツール権限を絞る。
+- qwen3.8 は8月に Claude Code 経由では完走できなかったが、直接呼び出しではエージェント満点。方式（直列待ち・プリフィル）の違いが効く、という既存の知見と整合する。
+- muse-glimmer-1.5 は情報不足の依頼でも答えようとする。使うならプロンプトで「不足していれば聞き返す」と明示する。
+
+### 限界
+
+問題数が少なく（コード8＋エージェント6、VLM15）1問の差が大きい。温度0・各1回でばらつき未測定。
+ニュースは検索なしの文章化のみの比較。旧版 muse-glimmer:30b・nemotron・ornith は難問で未比較、qwen3.8 の難問・思考ありは省略。

@@ -1,0 +1,12 @@
+{
+ "model": "gemma4:31b-mlx",
+ "sec": 56.7,
+ "chars": 2666,
+ "topics": 6,
+ "urls": 11,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 1285,
+ "tok_per_s": 30.8
+}
