@@ -106,10 +106,11 @@ python3 scripts/agent.py --list-skills
 |--------|------------|--------------|-----------|
 | `qwen3.6:35b-mlx`（35B MoE / 3B活性） | Ollama MLX | ◎ 安定・**最新推奨** | ◎ |
 | `gemma4:e2b`（31B Gemma系） | Ollama | ◎ 安定 | ◎ |
+| `muse-glimmer-1.5`（32.5B・nvfp4・画像/思考対応。**2026-12-23 追加**。要 Ollama v0.40.25 以上） | Ollama MLX | ◎ 対応（曖昧な依頼で確認を返さない弱さあり） | ◎ |
 | `muse-glimmer:30b-mlx`（32B Dense・nvfp4） | Ollama MLX | ◎ 対応 | ◎ |
-| `muse-glimmer:30b`（28B Dense・GGUF Q4_K_M） | Ollama GGUF/llama.cpp | ◎ 対応 | ◎ |
+| `muse-glimmer:30b`（28B Dense・GGUF Q4_K_M。**2026-12-23 に Ollama から削除**） | Ollama GGUF/llama.cpp | ◎ 対応 | ◎ |
 | `qwen3.8:27b-mlx`（27.78B Dense） | Ollama MLX | ○ `system message`バグはv0.32.14で修正済み・Auto mode下では速度面で要注意 | 未評価 |
-| `nemotron-3.5-lightning:30b-mlx`（30B MoE/3B活性） | Ollama MLX | ○ 互換性は良好だが5分タイムアウト頻発 | 未評価 |
+| `nemotron-3.5-lightning:30b-mlx`（30B MoE/3B活性。**2026-12-23 に Ollama から削除**） | Ollama MLX | ○ 互換性は良好だが5分タイムアウト頻発 | 未評価 |
 | `qwen3.5:397b-cloud` | Ollama Cloud | △ | ○ |
 
 > `muse-glimmer`系はDense構造（全パラメータが毎トークン活性化）のため、MoE構造の`qwen3.6`より応答速度が明確に劣る。同じmuse-glimmerでもGGUF版の方がMLX版より速い場合がある（量子化形式・エンジン成熟度の差）。詳細な速度比較は [local-llm-agent.md](local-llm-agent.md) を参照。
@@ -121,8 +122,8 @@ python3 scripts/agent.py --list-skills
 
 | プロジェクト | 用途 | 実行 | 追加日 |
 |------------|------|------|--------|
-| `weather_digest` | 気象ニュース週次まとめ生成（qwen3.6 / Haiku と4モデル比較・Sonnet評価） | 日曜 ornith 09:30 / nemotron 10:30 | 2026-08-28 |
-| `ai_news` | AIニュース週次まとめ生成（`--variant` で比較サブモデル化） | 土曜 ornith 10:00 / nemotron 11:00 | 2026-08 |
+| `weather_digest` | 気象ニュース週次まとめ生成（qwen3.6 / Haiku と4モデル比較・Sonnet評価） | 日曜 ornith 09:30 / muse 10:30（nemotron は2026-12-23終了） | 2026-08-28 |
+| `ai_news` | AIニュース週次まとめ生成（`--variant` で比較サブモデル化） | 土曜 ornith 10:00 / muse 11:00（nemotron は2026-12-23終了） | 2026-08 |
 
 いずれも「secondary/variant エンジン」として、自分の記事ファイルと専用アーカイブ一覧だけを更新し、README・トップ index は触らない設計。`weather_digest` の先行テスト実行（2026-08-28、週 `0828`）では ornith が約2分（12ターン）、nemotron が約3分（16ターン）で**記事生成〜git push まで完走**した。`local-llm-agent.md` の該当節（2026-08-28追記）に詳細と公開ページからの引用あり。
 
