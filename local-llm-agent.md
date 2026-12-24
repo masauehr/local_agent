@@ -832,3 +832,8 @@ ollama pull muse-glimmer-1.5   # 19GB
 
 問題数が少なく（コード8＋エージェント6、VLM15）1問の差が大きい。温度0・各1回でばらつき未測定。
 ニュースは検索なしの文章化のみの比較。旧版 muse-glimmer:30b・nemotron・ornith は難問で未比較、qwen3.8 の難問・思考ありは省略。
+
+## muse-glimmer-1.5 の実運用への展開（2026-12-23〜24追記）
+- ベンチ後、muse-glimmer-1.5 を ai_news / weather_digest（nemotron と交代）・econ_digest（3枚目に追加）・weather_chart_vlm（muse タブ）・OpenClaw（既定モデル＋気象・経済 cron）・stock_analysis（日次分析の主モデル）へ展開。旧 `muse-glimmer:30b`・nemotron は Ollama から削除（約65GB解放）。
+- 実運用で分かったこと: Ollama のモデル名は `:latest` まで必要な場合がある（stock_analysis の存在確認が完全一致で失敗）／muse の数字には矛盾が出ることがあり Haiku で評価／CLI は `haiku`・`sonnet` エイリアスで最新に追随、API 直呼びは固定 ID の更新が必要。
+- 詳細・未確認事項: `code_gen_bench/muse_bench_2026-12/ROLLOUT.md`。
