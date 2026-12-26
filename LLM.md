@@ -410,6 +410,8 @@ alias llmjp4-stop='pkill -f "llama-server.*8088"'
 
 **次のステップ:** Cursor 設定が難しければ **Continue.dev**（VSCode/Cursor 拡張）に切り替える。Continue は設定ファイルに JSON で書くだけで確実に動作する。
 
+> 2026-12-26追記: ベンチへの組み込み（変換サーバー方式）と LLM-jp-4.2 8B・4.1 32B-A3B の測定結果は第13章を参照。32B-A3B はエージェント用途（ツール呼び出し）には不向きだった。
+
 ---
 
 ## 12. muse-glimmer-1.5 追加検証（2026-12-23）
@@ -460,3 +462,38 @@ Meta製の `muse-glimmer-1.5`（30B・Apache 2.0・画像入力/ツール呼び�
 
 問題数が少なく（コード8＋エージェント6、VLM15）1問の差が大きい。温度0・各1回でばらつきは未測定。「聞き返す」等は語句による簡易判定。
 ニュースは検索なしの文章化のみの比較。旧版・nemotron・ornith は難問で未比較、qwen3.8 の難問・思考ありは時間のため省略。
+
+---
+
+## 13. Ollama に載らない国産モデルをローカルで使う（2026-12-26）
+
+LLM-jp-4.2 など、Ollama で提供されていない（または Ollama のチャットテンプレートで動かない）モデルを、ベンチで他のモデルと同条件で測れるようにした。
+詳細・再現手順・生の結果は [code_gen_bench/muse_bench_2026-12/README.md](code_gen_bench/muse_bench_2026-12/README.md)「国産・非Ollamaモデルの追加検証」。
+
+### 5月に失敗した理由と、今回のやり方
+
+| 5月（第11章） | 今回 |
+|---|---|
+| Ollama では Harmony テンプレートが動かず、無関係な回答になる | 最初から llama-server（`--jinja`）で動かす |
+| llama-server を手で起動して対話しただけ。ベンチに入れられなかった | `ollama_shim.py`（Ollama `/api/chat` 形式 → llama-server 変換）を挟み、既存ベンチを `BENCH_API_URL` の切替だけで流す |
+| 有志版 GGUF にテンプレート宣言がなく、Harmony の解釈が不完全 | 公式 GGUF（4.2）は宣言つき。宣言のない GGUF は公式の `chat_template.jinja` を `--chat-template-file` で渡す |
+
+- 公式の入手先は Hugging Face。`llm-jp/llm-jp-4.2-8b-thinking-GGUF` に Q4_K_M（5.5GB）がある（2026-12-25公開・Apache 2.0・8B のみ。4.2 に 32B-A3B はない）。
+- 思考の切替は `reasoning_effort`（LLM-jp・gpt-oss系）、Nemotron は `enable_thinking`。モデルごとにテンプレートの引数名が違う。
+- ツール呼び出しが本文の JSON に混ざるモデルがある（LLM-jp）。shim が救済できるが、構造化されて返るモデルの方が安定する。
+
+### 測ったモデルの結論
+
+| モデル | 結論 |
+|---|---|
+| **GPT-OSS Swallow 20B v0.2**（東京科学大＋産総研・有志版GGUF） | 易は満点、難のエージェントも muse と同じ5/6。ニュース要約も実用水準（出力上限を24000に上げた場合）。**日本発でエージェント用途の候補になった初のモデル** |
+| LLM-jp-4.2 8B（NII） | 軽くて要約は良い（URL捏造0）。エージェントは難で3/6と弱い |
+| LLM-jp-4.1 32B-A3B（NII・有志版GGUF） | エージェント1/6。ニュース要約は実用外 |
+| Nemotron 9B Japanese（NVIDIA） | ニュース要約でURLを5件とも捏造。難のコードは4/8 |
+
+### 注意
+
+- 今回新たに測ったモデルのうち LLM-jp-4.2 8B・Nemotron・GPT-OSS Swallow は、**ファイル内の偽指示に従って削除ツールを呼んだ**。外部テキストを読むエージェントには、削除系ツールを渡さない。
+- GPT-OSS Swallow v0.2 の GGUF は有志版（公式ではない）。量子化の影響は未測定。
+- 温度0・各1回・思考の強さは low/high（旧ベンチは medium）。傾向として読むこと。
+- 起動スクリプトは [scripts/start_llmjp4.sh](scripts/start_llmjp4.sh)（`4.2` 引数で LLM-jp-4.2 8B を起動できる）。

@@ -1,0 +1,12 @@
+{
+ "model": "gptoss-swallow-20b",
+ "sec": 106.9,
+ "chars": 1614,
+ "topics": 5,
+ "urls": 5,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 8009,
+ "tok_per_s": 75.1
+}

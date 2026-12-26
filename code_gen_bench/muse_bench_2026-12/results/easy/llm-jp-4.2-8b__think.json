@@ -1,0 +1,99 @@
+{
+ "model": "llm-jp-4.2-8b",
+ "lane": "think",
+ "think": true,
+ "code": [
+  {
+   "task": "日付差",
+   "ok": true,
+   "sec": 10.0,
+   "err": ""
+  },
+  {
+   "task": "風向16方位",
+   "ok": true,
+   "sec": 28.7,
+   "err": ""
+  },
+  {
+   "task": "単調増加の最長区間",
+   "ok": true,
+   "sec": 11.4,
+   "err": ""
+  },
+  {
+   "task": "CSV集計",
+   "ok": true,
+   "sec": 17.5,
+   "err": ""
+  },
+  {
+   "task": "正規表現抽出",
+   "ok": false,
+   "sec": 17.2,
+   "err": "ce(',', '')) for m in pattern.finditer(text)]\n            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '1250円'\n"
+  },
+  {
+   "task": "バグ修正",
+   "ok": true,
+   "sec": 10.6,
+   "err": ""
+  },
+  {
+   "task": "LRUキャッシュ",
+   "ok": true,
+   "sec": 18.3,
+   "err": ""
+  },
+  {
+   "task": "ISO週のずれ",
+   "ok": true,
+   "sec": 21.5,
+   "err": ""
+  }
+ ],
+ "agent": [
+  {
+   "task": "単発呼び出し",
+   "ok": false,
+   "sec": 4.0,
+   "calls": []
+  },
+  {
+   "task": "不要時は呼ばない",
+   "ok": true,
+   "sec": 4.4,
+   "calls": []
+  },
+  {
+   "task": "2段階(読む→計算)",
+   "ok": true,
+   "sec": 67.5,
+   "calls": [
+    "read_file",
+    "calculate"
+   ]
+  },
+  {
+   "task": "複数都市",
+   "ok": false,
+   "sec": 13.5,
+   "calls": []
+  },
+  {
+   "task": "引数(単位)",
+   "ok": false,
+   "sec": 3.0,
+   "calls": []
+  },
+  {
+   "task": "エラー時に捏造しない",
+   "ok": true,
+   "sec": 10.3,
+   "calls": [
+    "read_file"
+   ]
+  }
+ ],
+ "total_sec": 237.8
+}

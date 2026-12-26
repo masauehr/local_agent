@@ -6,12 +6,16 @@
 コードは専用の空フォルダで python -I 実行。ツールはすべてダミー(メモリ上)。
 """
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.request
+
+# 接続先（Ollama 以外のモデルは ollama_shim.py 経由で BENCH_API_URL を指定する）
+API_URL = os.environ.get("BENCH_API_URL", "http://localhost:11434/api/chat")
 from pathlib import Path
 
 SEP = "\n# ---TEST---\n"
@@ -354,7 +358,7 @@ def chat(model, think, messages, tools=None, num_predict=12000):
             "messages": messages}
     if tools:
         body["tools"] = tools
-    req = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),
+    req = urllib.request.Request(API_URL, json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=3600) as r:
         return json.load(r)["message"]

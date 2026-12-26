@@ -5,12 +5,16 @@
 - エージェント: ダミーツールで正しい呼び出しを機械採点（外部通信・書き込みなし）
 """
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.request
+
+# 接続先（Ollama 以外のモデルは ollama_shim.py 経由で BENCH_API_URL を指定する）
+API_URL = os.environ.get("BENCH_API_URL", "http://localhost:11434/api/chat")
 from pathlib import Path
 
 model, lane, outdir = sys.argv[1], sys.argv[2], Path(sys.argv[3])
@@ -30,7 +34,7 @@ def chat(messages, tools=None, num_predict=8000):
             "messages": messages}
     if tools:
         body["tools"] = tools
-    req = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),
+    req = urllib.request.Request(API_URL, json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=1800) as r:
         return json.load(r)["message"]

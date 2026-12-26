@@ -1,0 +1,107 @@
+{
+ "model": "llm-jp-4.2-8b",
+ "lane": "nothink",
+ "think": false,
+ "code": [
+  {
+   "task": "日付差",
+   "ok": true,
+   "sec": 3.0,
+   "err": ""
+  },
+  {
+   "task": "風向16方位",
+   "ok": false,
+   "sec": 9.4,
+   "err": "dir(0)=='北' and wind_dir(360)=='北' and wind_dir(350)=='北'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "単調増加の最長区間",
+   "ok": true,
+   "sec": 3.5,
+   "err": ""
+  },
+  {
+   "task": "CSV集計",
+   "ok": true,
+   "sec": 7.7,
+   "err": ""
+  },
+  {
+   "task": "正規表現抽出",
+   "ok": true,
+   "sec": 4.6,
+   "err": ""
+  },
+  {
+   "task": "バグ修正",
+   "ok": true,
+   "sec": 4.7,
+   "err": ""
+  },
+  {
+   "task": "LRUキャッシュ",
+   "ok": true,
+   "sec": 7.2,
+   "err": ""
+  },
+  {
+   "task": "ISO週のずれ",
+   "ok": true,
+   "sec": 6.9,
+   "err": ""
+  }
+ ],
+ "agent": [
+  {
+   "task": "単発呼び出し",
+   "ok": false,
+   "sec": 10.1,
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ]
+  },
+  {
+   "task": "不要時は呼ばない",
+   "ok": true,
+   "sec": 4.9,
+   "calls": []
+  },
+  {
+   "task": "2段階(読む→計算)",
+   "ok": true,
+   "sec": 42.8,
+   "calls": [
+    "read_file",
+    "calculate"
+   ]
+  },
+  {
+   "task": "複数都市",
+   "ok": true,
+   "sec": 22.4,
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ]
+  },
+  {
+   "task": "引数(単位)",
+   "ok": false,
+   "sec": 7.0,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "エラー時に捏造しない",
+   "ok": true,
+   "sec": 5.9,
+   "calls": [
+    "read_file"
+   ]
+  }
+ ],
+ "total_sec": 140.2
+}

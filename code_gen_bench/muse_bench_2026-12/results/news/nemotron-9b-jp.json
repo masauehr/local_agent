@@ -1,0 +1,16 @@
+{
+ "model": "nemotron-9b-jp",
+ "sec": 38.5,
+ "chars": 1486,
+ "topics": 5,
+ "urls": 5,
+ "urls_not_in_input": 5,
+ "bad_examples": [
+  "https://www.digital.go.jp/policy/ai-local/",
+  "https://www.meti.go.jp/policy/digital/ai-guidelines/",
+  "https://www.meti.go.jp/statistics/ai-survey-2026/"
+ ],
+ "title_ok": true,
+ "eval_tokens": 1083,
+ "tok_per_s": 33.4
+}

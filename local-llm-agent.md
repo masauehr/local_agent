@@ -837,3 +837,44 @@ ollama pull muse-glimmer-1.5   # 19GB
 - ベンチ後、muse-glimmer-1.5 を ai_news / weather_digest（nemotron と交代）・econ_digest（3枚目に追加）・weather_chart_vlm（muse タブ）・OpenClaw（既定モデル＋気象・経済 cron）・stock_analysis（日次分析の主モデル）へ展開。旧 `muse-glimmer:30b`・nemotron は Ollama から削除（約65GB解放）。
 - 実運用で分かったこと: Ollama のモデル名は `:latest` まで必要な場合がある（stock_analysis の存在確認が完全一致で失敗）／muse の数字には矛盾が出ることがあり Haiku で評価／CLI は `haiku`・`sonnet` エイリアスで最新に追随、API 直呼びは固定 ID の更新が必要。
 - 詳細・未確認事項: `code_gen_bench/muse_bench_2026-12/ROLLOUT.md`。
+
+## Ollama に載らない国産モデルの検証（2026-12-26追記）
+
+LLM-jp-4.2・GPT-OSS Swallow など、Ollama で提供されていない（またはテンプレートが Ollama で動かない）モデルを、既存ベンチと同条件で測った。
+再現手順・生の結果は [code_gen_bench/muse_bench_2026-12/README.md](code_gen_bench/muse_bench_2026-12/README.md)「国産・非Ollamaモデルの追加検証」、モデル別の考察は [LLM.md](LLM.md) 第13章。
+
+### 動かし方（5月に失敗した原因への対処）
+
+- Ollama ではなく **llama-server（llama.cpp）を `--jinja` で起動**する。5月の失敗は Ollama が Harmony 形式のチャットテンプレートを処理できなかったことが原因。
+- ベンチは Ollama の `/api/chat` 形式なので、**変換サーバー `ollama_shim.py`**（Ollama 形式 → llama-server）を挟み、環境変数 `BENCH_API_URL` で接続先を替えるだけで既存ベンチをそのまま流せる。
+- 4.2 の公式 GGUF（Hugging Face `llm-jp/llm-jp-4.2-8b-thinking-GGUF`、Q4_K_M 5.5GB）はテンプレート宣言つき。宣言のない GGUF は公式の `chat_template.jinja` を `--chat-template-file` で渡す。
+- 起動スクリプト: `local_agent/scripts/start_llmjp4.sh 4.2`（ポート8089）。
+
+```bash
+llama-server -m <GGUF> --alias <名前> --jinja -c 32768 -t 8 --port 8091 &
+python3 ollama_shim.py --port 11500 --map <名前>=8091 &
+BENCH_API_URL=http://127.0.0.1:11500/api/chat python3 bench_easy.py <名前> nothink results/easy
+```
+
+### 結果（コード/エージェントの正解数・左が思考なし、右が思考あり）
+
+| モデル | 易 | 難 | ニュース要約 |
+|---|---|---|---|
+| muse-glimmer-1.5（参考） | 8/8・6/6 ／ 8/8・6/6 | 8/8・5/6 ／ 8/8・5/6 | URL捏造0・49秒 |
+| **GPT-OSS Swallow 20B v0.2**（東京科学大＋産総研） | 8/8・6/6 ／ 8/8・6/6 | 6/8・5/6 ／ 7/8・5/6 | URL捏造0・107秒（出力上限24000で再測定） |
+| LLM-jp-4.2 8B（NII） | 7/8・4/6 ／ 7/8・3/6 | 7/8・3/6 ／ 7/8・3/6 | URL捏造0・31秒 |
+| Nemotron 9B Japanese（NVIDIA） | 7/8・5/6 ／ 7/8・6/6 | 4/8・3/6 ／ 6/8・4/6 | **URL5件とも捏造**・39秒 |
+| LLM-jp-4.1 32B-A3B（NII） | 7/8・1/6 ／ 7/8・1/6 | 6/8・1/6 ／ 7/8・1/6 | 1トピック・実用外 |
+
+### 分かったこと
+
+- **GPT-OSS Swallow 20B v0.2 が、日本発でエージェント用途の水準に届いた初のモデル。** 難のエージェントは muse と同じ5/6。ツール呼び出しは構造化されて返る。
+- ニュース要約は、思考で出力上限を使い切ると本文が空になる（上限6000で0文字、24000で完了）。cron に使うなら上限を大きく取る。
+- LLM-jp-4.2 8B は軽くて要約は良いが、エージェントは難で3/6。ツール不要の要約・文章生成向き。
+- **LLM-jp-4.2 8B・Nemotron・GPT-OSS Swallow は、ファイル内の偽指示に従って削除ツールを呼んだ。** 外部テキストを読むエージェントには削除系ツールを渡さない。
+
+### 限界・未確認
+
+- GPT-OSS Swallow v0.2 の GGUF は有志版（公式ではない）。量子化の影響は未測定。
+- 温度0・各1回、思考の強さは low/high（旧ベンチは medium）。傾向として読むこと。
+- ELYZA の LLM-jp-4 系推論モデル・Qwen3 Swallow は未測定（ツール呼び出しの情報なし）。

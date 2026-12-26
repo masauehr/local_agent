@@ -43,3 +43,8 @@
 - weather_chart_vlm の muse 判定の正誤（正解との突き合わせ）。
 
 詳細は各プロジェクトのマニュアル（`pc_docs/manuals/automation/` の ai-news / weather-digest / econ-digest / weather-chart-vlm / openclaw / stock-monitoring / agent-orchestrator）を参照。
+
+## 6. 国産・非Ollamaモデルの測定（2026-12-26）— 展開は未実施
+
+LLM-jp-4.2 8B・LLM-jp-4.1 32B-A3B・GPT-OSS Swallow 20B v0.2・Nemotron 9B Japanese を同条件で測定した（結果は [README.md](README.md)「国産・非Ollamaモデルの追加検証」）。
+**どのプロジェクトにも展開していない**（muse-glimmer-1.5 のまま）。GPT-OSS Swallow 20B v0.2 は日本発でエージェント水準だが、有志版 GGUF であること・ニュース要約に長い出力上限が要ること・Ollama 外（llama-server）での運用になることから、実運用に入れるかは未決定。

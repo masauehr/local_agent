@@ -4,10 +4,14 @@
 入力: input/prefetch_2026-1219.txt（ai_newsの事前収集データの写し）
 """
 import json
+import os
 import re
 import sys
 import time
 import urllib.request
+
+# 接続先（Ollama 以外のモデルは ollama_shim.py 経由で BENCH_API_URL を指定する）
+API_URL = os.environ.get("BENCH_API_URL", "http://localhost:11434/api/chat")
 from pathlib import Path
 
 model, outdir = sys.argv[1], Path(sys.argv[2])
@@ -31,12 +35,12 @@ SYSTEM = f"""あなたは生成AI情報まとめライターです。
 
 body = {
     "model": model, "stream": False, "think": False,
-    "options": {"temperature": 0, "num_ctx": 32768, "num_predict": 6000},
+    "options": {"temperature": 0, "num_ctx": 32768, "num_predict": int(os.environ.get("NEWS_NUM_PREDICT", "6000"))},
     "messages": [{"role": "system", "content": SYSTEM},
                  {"role": "user", "content": "週次記事を書いてください。"}],
 }
 t0 = time.time()
-req = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),
+req = urllib.request.Request(API_URL, json.dumps(body).encode(),
                              {"Content-Type": "application/json"})
 with urllib.request.urlopen(req, timeout=1800) as r:
     res = json.load(r)

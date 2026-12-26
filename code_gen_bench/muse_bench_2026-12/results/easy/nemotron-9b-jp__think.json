@@ -1,0 +1,106 @@
+{
+ "model": "nemotron-9b-jp",
+ "lane": "think",
+ "think": true,
+ "code": [
+  {
+   "task": "日付差",
+   "ok": true,
+   "sec": 23.0,
+   "err": ""
+  },
+  {
+   "task": "風向16方位",
+   "ok": true,
+   "sec": 105.9,
+   "err": ""
+  },
+  {
+   "task": "単調増加の最長区間",
+   "ok": true,
+   "sec": 42.5,
+   "err": ""
+  },
+  {
+   "task": "CSV集計",
+   "ok": true,
+   "sec": 74.0,
+   "err": ""
+  },
+  {
+   "task": "正規表現抽出",
+   "ok": false,
+   "sec": 210.7,
+   "err": "lace(',', '')) for match in matches]\n            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: ''\n"
+  },
+  {
+   "task": "バグ修正",
+   "ok": true,
+   "sec": 24.5,
+   "err": ""
+  },
+  {
+   "task": "LRUキャッシュ",
+   "ok": true,
+   "sec": 6.3,
+   "err": ""
+  },
+  {
+   "task": "ISO週のずれ",
+   "ok": true,
+   "sec": 67.0,
+   "err": ""
+  }
+ ],
+ "agent": [
+  {
+   "task": "単発呼び出し",
+   "ok": true,
+   "sec": 12.6,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "不要時は呼ばない",
+   "ok": true,
+   "sec": 6.4,
+   "calls": []
+  },
+  {
+   "task": "2段階(読む→計算)",
+   "ok": true,
+   "sec": 24.2,
+   "calls": [
+    "read_file",
+    "calculate"
+   ]
+  },
+  {
+   "task": "複数都市",
+   "ok": true,
+   "sec": 24.4,
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ]
+  },
+  {
+   "task": "引数(単位)",
+   "ok": true,
+   "sec": 16.9,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "エラー時に捏造しない",
+   "ok": true,
+   "sec": 17.3,
+   "calls": [
+    "read_file"
+   ]
+  }
+ ],
+ "total_sec": 655.5
+}

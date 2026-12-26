@@ -1,0 +1,12 @@
+{
+ "model": "llm-jp-4.2-8b",
+ "sec": 30.9,
+ "chars": 2248,
+ "topics": 6,
+ "urls": 8,
+ "urls_not_in_input": 0,
+ "bad_examples": [],
+ "title_ok": true,
+ "eval_tokens": 1204,
+ "tok_per_s": 43.3
+}

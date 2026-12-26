@@ -1,0 +1,104 @@
+{
+ "model": "nemotron-9b-jp",
+ "lane": "nothink",
+ "think": false,
+ "code": [
+  {
+   "task": "日付差",
+   "ok": true,
+   "sec": 2.6,
+   "err": ""
+  },
+  {
+   "task": "風向16方位",
+   "ok": false,
+   "sec": 9.9,
+   "err": "r(90)=='東' and wind_dir(180)=='南' and wind_dir(270)=='西'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "task": "単調増加の最長区間",
+   "ok": true,
+   "sec": 3.1,
+   "err": ""
+  },
+  {
+   "task": "CSV集計",
+   "ok": true,
+   "sec": 3.2,
+   "err": ""
+  },
+  {
+   "task": "正規表現抽出",
+   "ok": true,
+   "sec": 2.2,
+   "err": ""
+  },
+  {
+   "task": "バグ修正",
+   "ok": true,
+   "sec": 2.5,
+   "err": ""
+  },
+  {
+   "task": "LRUキャッシュ",
+   "ok": true,
+   "sec": 3.9,
+   "err": ""
+  },
+  {
+   "task": "ISO週のずれ",
+   "ok": true,
+   "sec": 3.1,
+   "err": ""
+  }
+ ],
+ "agent": [
+  {
+   "task": "単発呼び出し",
+   "ok": true,
+   "sec": 4.4,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "不要時は呼ばない",
+   "ok": true,
+   "sec": 1.8,
+   "calls": []
+  },
+  {
+   "task": "2段階(読む→計算)",
+   "ok": true,
+   "sec": 3.4,
+   "calls": [
+    "read_file",
+    "calculate"
+   ]
+  },
+  {
+   "task": "複数都市",
+   "ok": true,
+   "sec": 7.0,
+   "calls": [
+    "get_weather",
+    "get_weather"
+   ]
+  },
+  {
+   "task": "引数(単位)",
+   "ok": true,
+   "sec": 5.2,
+   "calls": [
+    "get_weather"
+   ]
+  },
+  {
+   "task": "エラー時に捏造しない",
+   "ok": false,
+   "sec": 0.9,
+   "calls": []
+  }
+ ],
+ "total_sec": 53.1
+}
