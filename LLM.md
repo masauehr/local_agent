@@ -497,3 +497,4 @@ LLM-jp-4.2 など、Ollama で提供されていない（または Ollama のチ
 - GPT-OSS Swallow v0.2 の GGUF は有志版（公式ではない）。量子化の影響は未測定。
 - 温度0・各1回・思考の強さは low/high（旧ベンチは medium）。傾向として読むこと。
 - 起動スクリプトは [scripts/start_llmjp4.sh](scripts/start_llmjp4.sh)（`4.2` 引数で LLM-jp-4.2 8B を起動できる）。
+- **2026-12-26 追記**: GPT-OSS Swallow 以外の測定モデルは削除済み（`start_llmjp4.sh` が使う GGUF も無くなったので、使うときは取り直す）。GPT-OSS Swallow は `ollama create`（`FROM <GGUF>`＋公式 gpt-oss の `TEMPLATE`）で Ollama に取り込める。ただし OpenClaw の長い天気 cron では、ツールを使えず実用にならなかった（ベンチの結果は長い多段エージェントの適性を保証しない）。詳細は pc_docs の openclaw マニュアル末尾。

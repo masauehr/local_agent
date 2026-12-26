@@ -878,3 +878,8 @@ BENCH_API_URL=http://127.0.0.1:11500/api/chat python3 bench_easy.py <名前> not
 - GPT-OSS Swallow v0.2 の GGUF は有志版（公式ではない）。量子化の影響は未測定。
 - 温度0・各1回、思考の強さは low/high（旧ベンチは medium）。傾向として読むこと。
 - ELYZA の LLM-jp-4 系推論モデル・Qwen3 Swallow は未測定（ツール呼び出しの情報なし）。
+
+### 追記（2026-12-26）— 測定後の整理と OpenClaw での実運用試験
+- GPT-OSS Swallow 以外の測定モデル（LLM-jp-4.2 8B・LLM-jp-4.1 32B-A3B・Nemotron 9B Japanese）は削除（約33GB）。`start_llmjp4.sh` の GGUF も無くなったので、使うときは取り直す。
+- GPT-OSS Swallow は `ollama create`（`FROM <GGUF>`＋公式 `gpt-oss:20b` の `TEMPLATE`＋`num_ctx 32768`）で Ollama に取り込める（`RENDERER`/`PARSER` 指定は不可）。Ollama 経由のベンチは易 コード8/8・エージェント5/6。
+- **OpenClaw の天気 cron（長い指示・36ツール）では実用にならなかった**: 思考 low はツール呼び出しの JSON を本文に書くだけ、medium は完走するが根拠なく断定、high は解析エラー。ベンチの結果は長い多段エージェントの適性を保証しない。並行運用 cron `weather-jp-am-swallow`（9:25）と Haiku の比較評価は [openclaw マニュアル](openclaw.md) 末尾に記録。

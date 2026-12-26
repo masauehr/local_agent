@@ -192,6 +192,13 @@ NEWS_NUM_PREDICT=24000 python3 bench_news.py <名前> results/news
 - Qwen3 Swallow（8B／30B-A3B／32B・2026-02公開）。ツール呼び出しの情報なし。
 - GPT-OSS Swallow の公式 GGUF（有志版との差の確認）。
 
+### 追記（2026-12-26）— 測定後の整理と OpenClaw での実運用試験
+
+- **削除**: GPT-OSS Swallow 以外の測定モデル（LLM-jp-4.2 8B・LLM-jp-4.1 32B-A3B・Nemotron 9B Japanese）は、ディスク確保のため削除した（約33GB）。再測定するときは、上の「測ったモデル」表の入手先から取り直す。
+- **GPT-OSS Swallow を Ollama に取り込めた**: llama-server＋shim を使わなくても、`ollama create` で動く。Modelfile は `FROM <GGUF>`＋公式 `gpt-oss:20b` の `TEMPLATE`（レジストリのテンプレート層）＋`PARAMETER num_ctx 32768`。`RENDERER`/`PARSER` を書くと `unknown renderer` で500になる。Ollama 経由でのベンチは易が コード 8/8・エージェント 5/6（llama-server 経由は 6/6。「2段階」1問の差）。
+- **OpenClaw の天気 cron では実用にならなかった。** ベンチの簡単なダミーツールでは良好でも、OpenClaw の長い天気指示（36ツール・MCP は `dispatch_action` 経由）では、思考 low でツール呼び出しの JSON を本文に書くだけ／引数エラー、medium で完走するが根拠なく「地震なし」「注意報なし」と断定、high で解析エラーだった。**ベンチの結果は、長い多段のエージェント運用の適性を保証しない。**
+- 並行運用の cron と評価の設定は pc_docs の openclaw マニュアル末尾に記録（`weather-jp-am-swallow`・9:25・Haiku が muse 版と並べて比較）。
+
 ## 実運用への展開
 
 ベンチ後に各プロジェクトへ展開した記録（展開先・Claude側の更新・削除したモデル・実運用で分かったこと・未確認事項）は [ROLLOUT.md](ROLLOUT.md) を参照。

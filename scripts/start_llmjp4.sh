@@ -24,6 +24,7 @@ else
     CTX=16384
 fi
 LOG="/tmp/llama-server-llmjp4-$PORT.log"
+# 注意: 2026-12-26 に測定用の GGUF は削除済み（4.1 32B-A3B は Ollama の blob も削除）。使う前に取得し直すこと
 
 # すでに起動中なら何もしない
 if curl -s "http://127.0.0.1:$PORT/health" | grep -q '"ok"'; then
