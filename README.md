@@ -2,6 +2,7 @@
 
 ローカルLLM（Ollama / llama.cpp / mlx_lm）にスキルを与えて、タスク特化型AIエージェントを構築・実験するプロジェクト。
 
+> Hugging Face のモデルを取得して同条件で測る手順は [HF_MODEL_TEST.md](HF_MODEL_TEST.md) を参照。
 > 詳しい仕組み・実験結果・トラブルシューティングは [local-llm-agent.md](local-llm-agent.md) を参照。
 > モデル実測比較（コード生成 × ツール呼び出し）の公開ページ:
 > **<https://masauehr.github.io/local_agent/>**（「ローカルLLM実測比較」2026-08-26）
