@@ -89,6 +89,22 @@ shi3zblog の記事で言及された「スキル」概念（AI向け専門指�
 
 ---
 
+## モデルの整理（2026-12-26）
+
+MacBook Air 8GB の空き容量を確保するため、使っていないモデルを削除した（合計 約2.6GB）。
+
+| モデル | サイズ | 扱い | 理由 |
+|--------|--------|------|------|
+| Bonsai-8B **MLX版**（`1bit_LLM/bonsai-demo/models/Bonsai-8B-mlx`） | 約1.3GB | 削除 | `lagent` / `bllama` は GGUF版を使うため不要 |
+| `rinna/japanese-gpt2-medium`（Hugging Face キャッシュ） | 約1.3GB | 削除 | 使用しているコードが見つからない |
+| Bonsai-8B **GGUF版** | 1.1GB | 残す | `lagent` / `bllama` で使用 |
+| `intfloat/multilingual-e5-small` | 466MB | 残す | `RAG_met` の埋め込みモデルとして使用 |
+
+- このMacの Ollama にはモデルが残っていない。`gemma4:e2b` などを使う場合は `ollama pull` で取り直す。
+- `bonsai-demo/setup.sh` を再実行すると、MLX版が再ダウンロードされる場合がある。
+
+---
+
 ## 次にやること（当時）
 
 - 他のモデルでのツール呼び出し精度を比較
